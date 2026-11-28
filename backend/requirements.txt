@@ -1,0 +1,16 @@
+Flask>=3.1.0
+flask-cors>=6.0.0
+python-dotenv>=1.0.0
+google-genai>=3.2.0
+pillow>=10.0.0
+numpy>=1.26.0
+requests>=2.31.0
+pymongo[srv]>=4.9.0
+pytest>=8.0.0
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Optional runtimes for other model formats:
+# ultralytics>=8.3.0
+# onnxruntime>=1.18.0
+# tensorflow>=2.16.0

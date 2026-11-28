@@ -1,0 +1,6 @@
+{
+  "name": "WildGuard AI",
+  "description": "Where Technology Protects the Wild — Multimodal AI wildlife monitoring, 3D habitat telemetry, and Gemini-powered species behavior intelligence.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

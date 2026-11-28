@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-deep: #102A20;
+  --color-jungle-midnight: #091711;
+  --color-moss: #526B45;
+  --color-fern: #81966A;
+  --color-ivory: #F3F0E5;
+  --color-sand: #D7CEB8;
+  --color-gold-wild: #D6AC63;
+  --color-soft-white: #FAFAF5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #091711;
+    color: #FAFAF5;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(2%, -1%, 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(18px, -72px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollLineDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 24s ease-out forwards;
+}
+
+.animate-mist-drift {
+  animation: mistDrift 18s ease-in-out infinite;
+}
+
+.animate-particle {
+  animation: floatParticle 12s linear infinite;
+}
+
+.animate-scroll-line {
+  animation: scrollLineDrop 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.2s ease-in-out infinite;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-0.8%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reticleLock {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-banner-kenburns {
+  animation: bannerKenBurns 28s ease-in-out infinite;
+}
+
+.animate-reticle-lock {
+  animation: reticleLock 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-zoom,
+  .animate-mist-drift,
+  .animate-particle,
+  .animate-scroll-line,
+  .animate-scan-sweep,
+  .animate-page-enter,
+  .animate-banner-kenburns,
+  .animate-reticle-lock {
+    animation: none !important;
+  }
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+

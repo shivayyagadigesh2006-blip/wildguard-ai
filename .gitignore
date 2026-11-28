@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.aistudio/**/.tempmediaStorage/
+backend/wildlife_catalog.json
+.DS_Store
+*.log
+.env*
+!.env.example
