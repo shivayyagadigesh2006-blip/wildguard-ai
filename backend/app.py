@@ -11,7 +11,13 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+BACKEND_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_DIR.parent
+ROOT_DIR = (
+    PROJECT_ROOT
+    if (PROJECT_ROOT / "backend").is_dir() and (PROJECT_ROOT / "src").is_dir()
+    else BACKEND_DIR
+)
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -20,9 +26,14 @@ from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, request, send_from_directory
 from flask_cors import CORS
 
-from backend.detector import AnimalModelDetector, ModelNotConfiguredError
-from backend.gemini_service import GeminiAnimalDetailsService, GeminiServiceError
-from backend.mongodb_service import MongoDBService, MongoDBServiceError
+if __package__:
+    from .detector import AnimalModelDetector, ModelNotConfiguredError
+    from .gemini_service import GeminiAnimalDetailsService, GeminiServiceError
+    from .mongodb_service import MongoDBService, MongoDBServiceError
+else:
+    from detector import AnimalModelDetector, ModelNotConfiguredError
+    from gemini_service import GeminiAnimalDetailsService, GeminiServiceError
+    from mongodb_service import MongoDBService, MongoDBServiceError
 
 DIST_DIR = ROOT_DIR / "dist"
 

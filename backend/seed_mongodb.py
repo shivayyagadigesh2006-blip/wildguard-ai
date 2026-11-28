@@ -7,9 +7,18 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-from backend.mongodb_service import MongoDBService, MongoDBServiceError
+if __package__:
+    from .mongodb_service import MongoDBService, MongoDBServiceError
+else:
+    from mongodb_service import MongoDBService, MongoDBServiceError
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+BACKEND_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_DIR.parent
+ROOT_DIR = (
+    PROJECT_ROOT
+    if (PROJECT_ROOT / "backend").is_dir() and (PROJECT_ROOT / "src").is_dir()
+    else BACKEND_DIR
+)
 
 
 def load_catalog_records(catalog: Any) -> list[dict[str, Any]]:

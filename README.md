@@ -64,10 +64,10 @@ The deployment is split into a Flask API on Render and a Vite frontend on Vercel
 1. Push the project to a GitHub repository. Do not commit `.env`; the bundled model
    file is already included in the repository.
 2. In Render, create a Blueprint from that repository and use `render.yaml`. Set
-   the service Root Directory to the repository root (leave it blank in Render) and
-   set `GEMINI_API_KEY` and `MONGODB_URI` in the Render service's environment settings.
-   The `.python-version` file pins the backend to Python 3.11.11. Render exposes the
-   Flask health check at `/api/health`.
+   the service Root Directory to `backend` and set `GEMINI_API_KEY` and `MONGODB_URI`
+   in the Render service's environment settings. The `backend/.python-version` file
+   pins the service to Python 3.11.11. Render exposes the Flask health check at
+   `/api/health`.
 3. In Vercel, import the same repository. The included `vercel.json` configures the
    Vite build and SPA fallback. Set the production environment variable
    `VITE_API_BASE_URL` to the Render service origin, for example
@@ -80,6 +80,7 @@ when idle and have limited memory; because this backend loads PyTorch, upgrade t
 Render service to a larger paid plan if startup or inference runs out of memory or is
 too slow. Detection history and images are publicly readable, including saved GPS
 coordinates; do not deploy sensitive observations without adding authentication.
+# wildguard-ai
 # wildguard-ai
 # wildguard-ai
 # wildguard-ai

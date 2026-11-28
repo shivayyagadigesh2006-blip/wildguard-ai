@@ -2,11 +2,12 @@ services:
   - type: web
     name: wildguard-api
     runtime: python
+    rootDir: backend
     plan: free
     buildCommand: >-
       pip install --no-cache-dir --extra-index-url
-      https://download.pytorch.org/whl/cpu -r backend/requirements.txt
-    startCommand: PYTHONPATH="$(pwd):$(pwd)/.." gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 backend.app:app
+      https://download.pytorch.org/whl/cpu -r requirements.txt
+    startCommand: PYTHONPATH=. gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 wsgi:app
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
@@ -18,6 +19,6 @@ services:
       - key: MONGODB_DATABASE
         value: wildguard
       - key: ANIMAL_MODEL_PATH
-        value: backend/models/best_wild_animal_classifier_b3.pth
+        value: models/best_wild_animal_classifier_b3.pth
       - key: ANIMAL_MODEL_TYPE
         value: pytorch
