@@ -13,6 +13,7 @@ import {
   resolveAtlasTaxonId,
   validateMediaFile,
 } from './wildlifeAnalytics';
+import { apiUrl } from './api';
 import { SPECIES_DATABASE } from '../data/wildlifeCatalog';
 import type { MonitoringRecord } from '../types/wildlife';
 
@@ -258,6 +259,17 @@ test('parsePersistedDetectionPage hydrates multi-animal details, images, GPS, an
       },
     ],
     nextCursor: 'mongo-cursor-2',
+  });
+
+  test('apiUrl joins relative API paths to the configured backend origin', () => {
+    assert.equal(
+      apiUrl('/api/wildlife/detect', 'https://wildguard-api.onrender.com/'),
+      'https://wildguard-api.onrender.com/api/wildlife/detect'
+    );
+    assert.equal(
+      apiUrl('https://cdn.example.com/image.jpg', 'https://wildguard-api.onrender.com'),
+      'https://cdn.example.com/image.jpg'
+    );
   });
 
   assert.ok(page);

@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { WILDLIFE_STORIES } from './data/wildlifeCatalog';
 import type { LiveDetectionResult, MonitoringRecord } from './types/wildlife';
 import { parsePersistedDetectionPage } from './utils/wildlifeAnalytics';
+import { apiUrl } from './utils/api';
 import {
   getPageTitle,
   resolveRoute,
@@ -72,7 +73,9 @@ export default function App() {
       try {
         const query = new URLSearchParams({ limit: '100' });
         if (cursor) query.set('cursor', cursor);
-        const response = await fetch(`/api/wildlife/detections?${query.toString()}`);
+        const response = await fetch(
+          apiUrl(`/api/wildlife/detections?${query.toString()}`)
+        );
         const payload: unknown = await response.json();
         if (!response.ok) {
           const errorMessage =

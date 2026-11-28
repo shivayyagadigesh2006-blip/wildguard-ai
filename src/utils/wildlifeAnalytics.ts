@@ -13,6 +13,7 @@ import type {
   SpeciesSortKey,
   TaxonomicClassFilter,
 } from '../types/wildlife';
+import { apiUrl } from './api';
 
 export interface MediaValidationResult {
   valid: boolean;
@@ -290,7 +291,7 @@ export function parsePersistedDetectionPage(raw: unknown): HydratedDetectionPage
       typeof image?.url === 'string' &&
       image.url.startsWith('/api/wildlife/detections/') &&
       image.url.endsWith('/image')
-        ? image.url
+        ? apiUrl(image.url)
         : undefined;
     const location = parseObservationLocation(persisted.location);
 

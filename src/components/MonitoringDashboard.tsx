@@ -26,6 +26,7 @@ import {
   parseLiveDetectionResponse,
   validateMediaFile,
 } from '../utils/wildlifeAnalytics';
+import { apiUrl } from '../utils/api';
 
 type InputMode = 'camera' | 'upload';
 
@@ -242,7 +243,7 @@ export function MonitoringDashboard({
           Date.now() - Date.parse(currentLocation.capturedAt) < 60_000
             ? currentLocation
             : null;
-        const response = await fetch('/api/wildlife/detect', {
+        const response = await fetch(apiUrl('/api/wildlife/detect'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -298,7 +299,7 @@ export function MonitoringDashboard({
                 iucnStatus: animal.iucnStatus || 'Status Pending',
                 animalDetails: animal,
                 ...(typeof payload.persistence?.imageUrl === 'string'
-                  ? { imageUrl: payload.persistence.imageUrl }
+                  ? { imageUrl: apiUrl(payload.persistence.imageUrl) }
                   : {}),
                 ...(typeof payload.modelName === 'string'
                   ? { modelName: payload.modelName }

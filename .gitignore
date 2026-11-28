@@ -7,6 +7,7 @@ __pycache__/
 .pytest_cache/
 .aistudio/**/.tempmediaStorage/
 backend/wildlife_catalog.json
+.vercel/
 .DS_Store
 *.log
 .env*

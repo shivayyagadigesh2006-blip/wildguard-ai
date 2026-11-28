@@ -56,4 +56,27 @@ shows a bounding box only when the configured model returns real localization da
 (for example, an object-detection YOLO model). Classification confidence depends on the
 model's training data and image quality; Gemini enriches the predicted species with
 information, but does not improve the classifier's accuracy.
+
+## Deploy with Render and Vercel
+
+The deployment is split into a Flask API on Render and a Vite frontend on Vercel.
+
+1. Push the project to a GitHub repository. Do not commit `.env`; the bundled model
+   file is already included in the repository.
+2. In Render, create a Blueprint from that repository and use `render.yaml`. Set
+   `GEMINI_API_KEY` and `MONGODB_URI` in the Render service's environment settings.
+   Render will expose the Flask health check at `/api/health`.
+3. In Vercel, import the same repository. The included `vercel.json` configures the
+   Vite build and SPA fallback. Set the production environment variable
+   `VITE_API_BASE_URL` to the Render service origin, for example
+   `https://wildguard-api.onrender.com` (no trailing slash and no `/api` suffix), then
+   redeploy.
+4. Open the Vercel URL and test detection, species search, and saved history.
+
+The Render blueprint uses the free plan as a starting point. Free services can sleep
+when idle and have limited memory; because this backend loads PyTorch, upgrade the
+Render service to a larger paid plan if startup or inference runs out of memory or is
+too slow. Detection history and images are publicly readable, including saved GPS
+coordinates; do not deploy sensitive observations without adding authentication.
+# wildguard-ai
 # wildguard-ai

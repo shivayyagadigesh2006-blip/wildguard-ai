@@ -14,6 +14,7 @@ import type {
   GlobalSpeciesEntry,
   SpeciesMonograph,
 } from '../types/wildlife';
+import { apiUrl } from '../utils/api';
 
 interface GlobalSpeciesAtlasProps {
   onOpenObservatory: () => void;
@@ -156,7 +157,7 @@ export function GlobalSpeciesAtlas({ onOpenObservatory }: GlobalSpeciesAtlasProp
           params.set('q', nextQuery.trim());
         }
 
-        const response = await fetch(`/api/species/atlas?${params.toString()}`);
+        const response = await fetch(apiUrl(`/api/species/atlas?${params.toString()}`));
         const payload = (await response.json()) as {
           species?: GlobalSpeciesEntry[];
           totalResults?: number;
@@ -230,7 +231,7 @@ export function GlobalSpeciesAtlas({ onOpenObservatory }: GlobalSpeciesAtlasProp
 
     try {
       const response = await fetch(
-        `/api/species/detail?name=${encodeURIComponent(entry.scientificName)}`
+        apiUrl(`/api/species/detail?name=${encodeURIComponent(entry.scientificName)}`)
       );
       const payload = (await response.json()) as SpeciesMonograph & { error?: string };
       if (!response.ok) {
