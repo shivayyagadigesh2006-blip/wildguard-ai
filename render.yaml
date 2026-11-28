@@ -6,7 +6,7 @@ services:
     buildCommand: >-
       pip install --no-cache-dir --extra-index-url
       https://download.pytorch.org/whl/cpu -r backend/requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 backend.app:app
+    startCommand: PYTHONPATH="$(pwd):$(pwd)/.." gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 backend.app:app
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
