@@ -80,6 +80,11 @@ when idle and have limited memory; because this backend loads PyTorch, upgrade t
 Render service to a larger paid plan if startup or inference runs out of memory or is
 too slow. Detection history and images are publicly readable, including saved GPS
 coordinates; do not deploy sensitive observations without adding authentication.
+
+For Google Cloud Run source deployments, use `backend` as the build context. The
+`backend/project.toml` buildpack descriptor selects the latest available Python 3.11
+patch so Cloud Build does not try to download the unavailable pinned 3.11.11 runtime.
+# wildguard-ai
 # wildguard-ai
 # wildguard-ai
 # wildguard-ai
