@@ -80,7 +80,10 @@ def parse_gemini_error(exc: Exception) -> GeminiServiceError:
     if status in {401, 403} or "api key" in lower or "permission" in lower:
         return GeminiServiceError(
             403,
-            "Gemini API key was rejected or lacks permission. Verify GEMINI_API_KEY in .env.",
+            "Gemini rejected the API key or its project lacks access. Verify GEMINI_API_KEY "
+            "in the deployed backend environment (Cloud Run Variables & Secrets), confirm "
+            "the key is active and the Gemini API is enabled for its project, then deploy "
+            "a new revision.",
             retryable=False,
         )
 
@@ -184,7 +187,9 @@ class GeminiAnimalDetailsService:
         if not self._client:
             raise GeminiServiceError(
                 503,
-                "GEMINI_API_KEY is not configured in the Flask backend environment (.env).",
+                "GEMINI_API_KEY is not configured in the backend environment. Set it in "
+                "Cloud Run Variables & Secrets for deployed services, then deploy a new "
+                "revision.",
                 retryable=False,
             )
 

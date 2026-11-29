@@ -476,7 +476,7 @@ export function parseGeminiApiError(error: unknown): ParsedApiError {
     return {
       status: 403,
       message:
-        'Gemini API key was rejected or lacks permission. Verify GEMINI_API_KEY in Settings > Secrets.',
+        'Gemini rejected the API key or its project lacks access. Verify GEMINI_API_KEY in Cloud Run Variables & Secrets, confirm the key is active and Gemini API is enabled for its project, then deploy a new revision.',
       retryable: false,
     };
   }

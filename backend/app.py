@@ -416,9 +416,10 @@ def create_app(
                 jsonify(
                     {
                         "error": (
-                            "GEMINI_API_KEY is not configured in the project-root .env file. "
-                            "Gemini vision detection and animal details are unavailable until "
-                            "a valid key is configured and the backend is restarted."
+                            "GEMINI_API_KEY is not configured in the backend environment. "
+                            "For Cloud Run, set it in Variables & Secrets and deploy a new "
+                            "revision. Gemini vision detection and animal details are "
+                            "unavailable until a valid key is configured."
                         ),
                         "code": "GEMINI_NOT_CONFIGURED",
                         "modelDetection": model_result.to_dict(),

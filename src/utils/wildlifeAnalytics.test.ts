@@ -304,6 +304,7 @@ test('parseGeminiApiError normalizes 503 high demand, 429 rate limits, and auth 
   );
   assert.equal(err403.status, 403);
   assert.equal(err403.retryable, false);
+  assert.match(err403.message, /Cloud Run Variables & Secrets/);
 });
 
 test('resolveAtlasTaxonId and normalizeAtlasTaxaResponse map global wildlife taxa cleanly', () => {
