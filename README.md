@@ -82,8 +82,10 @@ too slow. Detection history and images are publicly readable, including saved GP
 coordinates; do not deploy sensitive observations without adding authentication.
 
 For Google Cloud Run source deployments, use `backend` as the build context. The
-`backend/project.toml` buildpack descriptor selects the latest available Python 3.11
-patch so Cloud Build does not try to download the unavailable pinned 3.11.11 runtime.
+`backend/project.toml` buildpack descriptor pins Python 3.13.18, which is available
+on the Ubuntu 24.04 builder. This setting overrides `backend/.python-version`, which
+remains pinned to Python 3.11.11 for Render.
+# wildguard-ai
 # wildguard-ai
 # wildguard-ai
 # wildguard-ai
